@@ -35,7 +35,10 @@ return {
 	branch = "main",
 	lazy = false,
 	build = function()
-		require("nvim-treesitter").install(languages, { summary = true }):wait(300000)
+		local treesitter = require("nvim-treesitter")
+		treesitter.install(languages, { summary = true }):wait(300000)
+		-- install() skips parsers already present; update() keeps them in sync with the plugin's queries
+		treesitter.update(languages, { summary = true }):wait(300000)
 	end,
 	dependencies = {
 		{
